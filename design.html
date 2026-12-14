@@ -1,0 +1,563 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>งานออกแบบ: ผังงาน ฐานข้อมูล หน้าจอ และ README API</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sarabun@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sarabun@5/700.css"><style>:root{--c:#B45309}
+body{margin:0;background:#F3F4F6;font-family:Sarabun,sans-serif;font-size:18.5px;line-height:1.6;color:#1F2937}
+.wrap{max-width:1050px;margin:auto;padding:0 16px 60px}
+.page{background:#fff;border-radius:10px;padding:14px 26px;border:1px solid #e5e7eb}
+h1.pt{font-size:30px;color:var(--c);margin:6px 0 2px}
+h2{font-size:26px;color:#fff;background:var(--c);padding:6px 14px;border-radius:7px;margin:30px 0 10px}
+h3{font-size:23px;color:var(--c);border-bottom:3px solid var(--c);padding-bottom:3px;margin:26px 0 8px}
+h4{font-size:21px;color:#0b1f3a;background:#EEF2FF;border-left:7px solid var(--c);padding:6px 12px;border-radius:4px;margin:24px 0 8px}
+p{margin:6px 0}
+p.tip{padding:8px 12px;border-radius:7px;border-left:6px solid rgba(0,0,0,.25);margin:10px 0}
+p.li{padding-left:22px;position:relative}p.li:before{content:"•";position:absolute;left:6px;color:var(--c);font-weight:700}
+div.fname{background:#1F3864;color:#fff;font-family:Consolas,monospace;font-weight:700;font-size:15.5px;padding:5px 12px;border-radius:7px 7px 0 0;margin:10px 0 -8px}
+pre.cb{background:#1E1E1E;color:#E5E7EB;font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:15.5px;line-height:1.55;padding:12px 14px;padding-right:96px;border-radius:7px;overflow-x:auto;white-space:pre;margin:8px 0}
+code{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:.88em;background:#F3F4F6;padding:0 4px;border-radius:3px;color:#9D174D}
+.box{border:1px solid #D1D5DB;border-radius:8px;padding:8px 14px;margin:10px 0;background:#F9FAFB}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:17px}
+td{border:1px solid #D1D5DB;padding:6px 9px;vertical-align:top}
+tr:first-child td{font-weight:700}
+td div.fname{background:#1F3864;color:#fff;font-family:Consolas,monospace;font-weight:700;font-size:15.5px;padding:5px 12px;border-radius:7px 7px 0 0;margin:10px 0 -8px}
+pre.cb{font-size:14.5px}
+img{max-width:100%;height:auto;border:1px solid #e5e7eb;border-radius:6px;margin:8px 0}
+details.toc{background:#fff;border:2px solid var(--c);border-radius:10px;padding:8px 16px;margin:0 0 14px}
+details.toc summary{font-size:20px;font-weight:700;color:var(--c);cursor:pointer}
+.toc a{display:block;text-decoration:none;color:#1F2937;padding:2px 0}.toc a:hover{color:var(--c)}
+.toc .l2{font-weight:700;margin-top:6px}.toc .l3{padding-left:18px}.toc .l4{padding-left:36px;font-size:17px}
+
+.topnav{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:#0b1f3a;margin:0 0 12px 0;font-family:Sarabun,sans-serif}
+.topnav a{color:#fff;text-decoration:none;font-size:18px;font-weight:700;padding:6px 14px;border-radius:7px;background:#ffffff1a;border-bottom:4px solid var(--c)}
+.topnav a.on{background:var(--c)}
+.cpbtn{position:absolute;top:6px;right:6px;font-family:Sarabun,sans-serif;font-size:15px;font-weight:700;padding:3px 12px;border-radius:6px;border:none;background:#2563EB;color:#fff;cursor:pointer;opacity:.92;z-index:2}
+.cpbtn.ok{background:#16A34A}
+.cpwrap{position:relative}
+:target{scroll-margin-top:70px;animation:hl 2.2s ease-out}
+@keyframes hl{0%{background:#FDE68A}100%{background:transparent}}
+.page img{max-height:760px;width:auto;display:block;margin:8px auto}.md pre code{background:none;color:inherit;padding:0}.md table td,.md table th{border:1px solid #D1D5DB;padding:5px 8px}.md table th{background:#FEF3C7}.md h1{display:none}.md h2{font-size:22px}.md h3{font-size:19px;color:#7c2d12;border-left:6px solid #B45309;padding-left:10px}</style></head><body><nav class="topnav"><a href="index.html" style="--c:#0E3F7A" class="">ขั้นตอนทั้งหมด</a><a href="net.html" style="--c:#6D28D9" class="">1 เครือข่าย</a><a href="devops.html" style="--c:#C2410C" class="">2 เซิร์ฟเวอร์ / DevOps</a><a href="code.html" style="--c:#15803D" class="">3 โค้ดเว็บ</a><a href="iot.html" style="--c:#0E7490" class="">4 IoT</a><a href="design.html" style="--c:#B45309" class="on">5 งานออกแบบ</a></nav><div class="wrap"><h1 class="pt">งานออกแบบ: ผังงาน ฐานข้อมูล หน้าจอ และ README API</h1><details class="toc" open><summary>สารบัญ (กดเพื่อไปที่หัวข้อ)</summary><a class="l2" href="#h0">ส่วนที่ 0 งานออกแบบ (ทำก่อนเขียนโค้ด)</a><a class="l3" href="#h1">ระดับผู้ใช้ของระบบแจ้งซ่อม</a><a class="l3" href="#h2">0.1 วิธีใช้ Draw.io (ใช้ทุกแผนภาพ)</a><a class="l3" href="#flow">0.2 ผังงาน 5 ผัง (เกณฑ์ 4.1)</a><a class="l3" href="#h4">หลักการเขียนผังงานแบบโครงสร้าง (ทุกผังต้องผ่าน 5 ข้อนี้)</a><a class="l3" href="#usecase">Use Case Diagram (ผังภาพรวมของระบบ)</a><a class="l3" href="#db">0.3 ฐานข้อมูลและ Class Diagram (เกณฑ์ 4.2)</a><a class="l3" href="#screen">0.4 หน้าจอต้นแบบ 5 หน้า (เกณฑ์ 4.3)</a><a class="l2" href="#api">README.md ออกแบบ RESTful API (เกณฑ์ 4.4)</a></details><div class="page"><h2 id="h0">ส่วนที่ 0 งานออกแบบ (ทำก่อนเขียนโค้ด)</h2><p><b><span style="color:#7A5C00">★ คะแนน: </span></b>4.1 ผังงาน 5 ผัง (5) · 4.2 ฐานข้อมูลและ Class Diagram (5) · 4.3 หน้าจอต้นแบบ 5 หน้า (5) · รวม 15 คะแนน</p><p>กรรมการตรวจงานออกแบบเป็นไฟล์ภาพหรือไฟล์ .drawio ไม่ได้ดูจากโค้ด งานส่วนนี้จึงเก็บคะแนนได้เร็วที่สุด ให้คนที่รับผิดชอบ Frontend ทำในช่วงที่อีกคนกำลังติดตั้งเครือข่าย (ใช้เวลาประมาณ 60 นาที)</p><p><b>ทำที่: </b><b><span style="color:#C00000">Draw.io (ฉบับ Offline มีในเครื่องกรรมการ ตามเกณฑ์ข้อ 3.4.2.5)</span></b></p><div class="tw"><table><tr><td style="background:#D9E2F3"><p><b>เกณฑ์</b></p></td><td style="background:#D9E2F3"><p><b>ต้องมี</b></p></td><td style="background:#D9E2F3"><p><b>ไฟล์ตัวอย่าง</b></p></td></tr><tr><td style=""><p>4.1 ผังงาน</p></td><td style=""><p>Login Flow, ผู้ดูแลระบบ, ผู้ใช้ระดับ 1, ผู้ใช้ระดับ 2, Use Case Diagram</p></td><td style=""><p>ภาพ 0-1 ถึง 0-5</p></td></tr><tr><td style=""><p>4.2 ฐานข้อมูล</p></td><td style=""><p>อย่างน้อย 3 ตาราง มีความสัมพันธ์ ชนิดข้อมูลเหมาะสม ชื่อเป็นมาตรฐาน และ Class Diagram</p></td><td style=""><p>ภาพ 0-6</p></td></tr><tr><td style=""><p>4.3 หน้าจอ</p></td><td style=""><p>Template Layout: Login, Dashboard, ผู้ดูแลระบบ, ผู้ใช้ระดับ 1, ผู้ใช้ระดับ 2</p></td><td style=""><p>ภาพ 0-7 ถึง 0-11</p></td></tr></table></div><h3 id="h1">ระดับผู้ใช้ของระบบแจ้งซ่อม</h3><p>เกณฑ์เรียกผู้ใช้เป็น 3 กลุ่ม ให้ใช้ชื่อเรียกนี้ในทุกแผนภาพ จะได้ตรงกับใบให้คะแนน</p><div class="tw"><table><tr><td style="background:#D9E2F3"><p><b>ชื่อในเกณฑ์</b></p></td><td style="background:#D9E2F3"><p><b>role ในระบบ</b></p></td><td style="background:#D9E2F3"><p><b>ทำอะไรได้</b></p></td></tr><tr><td style=""><p>ผู้ดูแลระบบ</p></td><td style=""><p>admin</p></td><td style=""><p>ทำได้ทุกอย่าง รวมถึงลบรายการ</p></td></tr><tr><td style=""><p>ผู้ใช้ระดับ 1 (ผู้แจ้งซ่อม)</p></td><td style=""><p>user</p></td><td style=""><p>แจ้งซ่อมพร้อมแนบรูป แก้ไขรายการของตนเอง</p></td></tr><tr><td style=""><p>ผู้ใช้ระดับ 2 (ช่างซ่อม)</p></td><td style=""><p>tech</p></td><td style=""><p>เห็นทุกรายการ เปลี่ยนสถานะงาน ลบและแก้ไขไม่ได้</p></td></tr></table></div><h3 id="h2">0.1 วิธีใช้ Draw.io (ใช้ทุกแผนภาพ)</h3><p><b>1. </b>เปิดโปรแกรม: กดปุ่ม Windows พิมพ์ draw.io แล้วกด Enter เลือก Create New Diagram &gt; Blank Diagram ตั้งชื่อไฟล์ เช่น usecase.drawio แล้วกด Create</p><p><b>2. </b>เลือกกล่องรูปร่าง: แถบซ้ายมีกลุ่ม General, Flowchart, UML ถ้าไม่เห็นให้กด + More Shapes ด้านล่างซ้าย ติ๊ก Flowchart, UML และ Mockups แล้วกด Apply</p><p><b>3. </b>วางรูป: คลิกรูปในแถบซ้าย 1 ครั้ง รูปจะมาอยู่กลางหน้า ลากไปวางตำแหน่งที่ต้องการ ดับเบิลคลิกเพื่อพิมพ์ข้อความ</p><p><b>4. </b>ลากเส้นเชื่อม: ชี้เมาส์ที่รูปจะเห็นลูกศรสีฟ้า 4 ทิศ ลากลูกศรไปปล่อยบนรูปปลายทาง เส้นจะติดกับรูปและขยับตามเมื่อย้ายรูป</p><p><b>5. </b>ใส่ข้อความบนเส้น: ดับเบิลคลิกที่เส้นแล้วพิมพ์ เช่น ใช่ / ไม่ใช่</p><p><b>6. </b>บันทึก: Ctrl + S (ได้ไฟล์ .drawio ที่แก้ต่อได้) และส่งออกภาพ: File &gt; Export as &gt; PNG &gt; Export</p><p class="tip" style="background:#DEEAF6"><b><span style="color:#2E5597">💡 รู้ไว้: </span></b>ตั้งฟอนต์ภาษาไทยให้อ่านง่าย: เลือกทุกรูปด้วย Ctrl + A แล้วที่แถบขวาแท็บ Text เปลี่ยน Font เป็น Tahoma หรือ TH Sarabun New ขนาด 14 ขึ้นไป</p><div class="tw"><table><tr><td style="background:#D9E2F3"><p><b>สัญลักษณ์ผังงาน</b></p></td><td style="background:#D9E2F3"><p><b>ใช้เมื่อ (กลุ่ม Flowchart ในแถบซ้าย)</b></p></td></tr><tr><td style=""><p>วงรีหัวท้ายมน (Terminator)</p></td><td style=""><p>เริ่มต้น / สิ้นสุด</p></td></tr><tr><td style=""><p>สี่เหลี่ยม (Process)</p></td><td style=""><p>การทำงาน เช่น บันทึกลงฐานข้อมูล</p></td></tr><tr><td style=""><p>สี่เหลี่ยมด้านขนาน (Data)</p></td><td style=""><p>รับข้อมูลหรือแสดงผล เช่น กรอกฟอร์ม แสดงข้อความ</p></td></tr><tr><td style=""><p>สี่เหลี่ยมข้าวหลามตัด (Decision)</p></td><td style=""><p>คำถามที่ตอบใช่ / ไม่ใช่ เส้นออก 2 เส้นต้องมีข้อความกำกับ</p></td></tr><tr><td style=""><p>วงกลมเล็ก (Connector)</p></td><td style=""><p>จุดต่อเชื่อม ใช้เป็นจุดที่หลายทางเลือกกลับมาพบกัน</p></td></tr><tr><td style=""><p>ลูกศร (Direction)</p></td><td style=""><p>ทิศทางการทำงาน ใช้เส้นตรงหักมุมฉาก ไม่ลากทแยง</p></td></tr></table></div><h3 id="flow">0.2 ผังงาน 5 ผัง (เกณฑ์ 4.1)</h3><p>วาดในกลุ่ม Flowchart ตามภาพตัวอย่าง ใช้คำในกล่องให้ตรงกับเมนูและข้อความในระบบจริง เพราะกรรมการจะเทียบผังกับการใช้งาน</p><h3 id="h4">หลักการเขียนผังงานแบบโครงสร้าง (ทุกผังต้องผ่าน 5 ข้อนี้)</h3><div class="tw"><table><tr><td style="background:#D9E2F3"><p><b>หลัก</b></p></td><td style="background:#D9E2F3"><p><b>วิธีทำในผังของเรา</b></p></td></tr><tr><td style=""><p>1 Sequence ลำดับ</p></td><td style=""><p>เรียงจากบนลงล่างเป็นแนวเดียว ไม่เขียนข้ามไปข้ามมา</p></td></tr><tr><td style=""><p>2 Selection ทางเลือก</p></td><td style=""><p>ข้าวหลามตัด 1 รูปมีทางออก 2 ทางเท่านั้น (ใช่ / ไม่ใช่) ถ้ามีหลายทาง เช่น แก้ไข เปลี่ยนสถานะ ลบ ให้ถามทีละข้อต่อกัน แล้วทุกทางต้องกลับมาพบกันที่วงกลมเชื่อม (Connector) ก่อนทำขั้นต่อไป</p></td></tr><tr><td style=""><p>3 Iteration การวนซ้ำ</p></td><td style=""><p>ทุกวงวนต้องมีทางออก เช่น กรอกไม่ครบ วนกลับไปกรอกใหม่ (เช็คท้ายวง = DO UNTIL) หรือ มีงานรอซ่อม? ถ้าไม่มีออกจากวง (เช็คก่อนทำ = DO WHILE)</p></td></tr><tr><td style=""><p>4 รูปตรงกับงาน</p></td><td style=""><p>รับข้อมูลหรือแสดงผล ใช้สี่เหลี่ยมด้านขนาน · บันทึก ค้นหา เปลี่ยนสถานะ ใช้สี่เหลี่ยม</p></td></tr><tr><td style=""><p>5 เส้นอ่านง่าย</p></td><td style=""><p>เส้นหักมุมฉาก ไม่ตัดกัน ไม่ทับกล่อง ใส่ข้อความ ใช่ / ไม่ใช่ ทุกเส้นที่ออกจากข้าวหลามตัด</p></td></tr></table></div><p class="tip" style="background:#DEEAF6"><b><span style="color:#2E5597">💡 รู้ไว้: </span></b>ทำเส้นหักมุมฉากใน Draw.io: เลือกเส้นทั้งหมด (Ctrl + Shift + E หรือคลิกเส้นทีละเส้นพร้อมกด Shift) แล้วที่แถบขวาแท็บ Style ตรง Waypoints เลือก Orthogonal ลากจุดสีเหลืองกลางเส้นเพื่อขยับเส้นไม่ให้ทับกล่อง</p><p class="tip" style="background:#DEEAF6"><b><span style="color:#2E5597">💡 รู้ไว้: </span></b>วงกลมเชื่อม (Connector) อยู่ในกลุ่ม Flowchart ชื่อ On-page Reference หรือใช้วงกลมเล็กจากกลุ่ม General ก็ได้</p><p><img src="img/des_1.png" loading="lazy"></p><p><span style="color:#595959">ภาพ 0-1 ผังงานการเข้าสู่ระบบ (Login Flow)</span></p><p><img src="img/des_2.png" loading="lazy"></p><p><span style="color:#595959">ภาพ 0-2 ผังงานกระบวนการของผู้ดูแลระบบ</span></p><p><img src="img/des_3.png" loading="lazy"></p><p><span style="color:#595959">ภาพ 0-3 ผังงานกระบวนการของผู้ใช้ระดับ 1 (ผู้แจ้งซ่อม)</span></p><p><img src="img/des_4.png" loading="lazy"></p><p><span style="color:#595959">ภาพ 0-4 ผังงานกระบวนการของผู้ใช้ระดับ 2 (ช่างซ่อม)</span></p><h3 id="usecase">Use Case Diagram (ผังภาพรวมของระบบ)</h3><p><b>1. </b>กลุ่ม UML: ลากรูป Actor (คนเส้นตรง) มา 3 ตัว ตั้งชื่อ ผู้ใช้ระดับ 1, ผู้ใช้ระดับ 2, ผู้ดูแลระบบ</p><p><b>2. </b>ลากสี่เหลี่ยมใหญ่ 1 รูปเป็นขอบเขตระบบ พิมพ์ชื่อ ระบบแจ้งซ่อม ที่ขอบบน</p><p><b>3. </b>ลากวงรี (Ellipse) ใส่ในกรอบ 7 วง ตามชื่อในภาพ 0-5 แต่ละวงคือ &quot;สิ่งที่ผู้ใช้ทำได้&quot;</p><p><b>4. </b>ลากเส้นจาก Actor ไปวงรีที่คนนั้นทำได้ (ตามตารางระดับผู้ใช้ด้านบน) เส้นไม่มีหัวลูกศร</p><p><img src="img/des_5.png" loading="lazy"></p><p><span style="color:#595959">ภาพ 0-5 Use Case Diagram ระบบแจ้งซ่อม</span></p><p class="tip" style="background:#DEEAF6"><b><span style="color:#2E5597">💡 รู้ไว้: </span></b>เส้นของผู้ดูแลระบบมากที่สุด (7 เส้น) เพราะทำได้ทุกอย่าง ผู้ใช้ระดับ 2 ไม่มีเส้นไป แจ้งซ่อม แก้ไข และลบ ต้องตรงกับที่ Backend ตรวจสิทธิ์ด้วย allow() ใน app.js</p><h3 id="db">0.3 ฐานข้อมูลและ Class Diagram (เกณฑ์ 4.2)</h3><div class="tw"><table><tr><td style="background:#D9E2F3"><p><b>เกณฑ์ 4.2</b></p></td><td style="background:#D9E2F3"><p><b>ระบบแจ้งซ่อมตอบอย่างไร</b></p></td></tr><tr><td style=""><p>อย่างน้อย 3 ตาราง</p></td><td style=""><p>users, categories, requests</p></td></tr><tr><td style=""><p>ตารางสัมพันธ์กัน (Relational)</p></td><td style=""><p>requests.user_id -&gt; users.id และ requests.category_id -&gt; categories.id (Foreign Key) แบบ 1 ต่อหลาย</p></td></tr><tr><td style=""><p>ชนิดข้อมูลเหมาะสม</p></td><td style=""><p>INT สำหรับรหัส, VARCHAR ข้อความสั้น, TEXT รายละเอียดยาว, ENUM ค่าที่เลือกจากชุด, DATETIME วันเวลา</p></td></tr><tr><td style=""><p>Class Diagram ถูกต้อง</p></td><td style=""><p>ภาพ 0-6 มีชื่อตาราง ฟิลด์ ชนิดข้อมูล PK FK และเส้นความสัมพันธ์ 1 .. 0..*</p></td></tr><tr><td style=""><p>ตั้งชื่อเป็นมาตรฐาน</p></td><td style=""><p>ภาษาอังกฤษตัวเล็ก คั่นด้วย _ (snake_case) ชื่อตารางเป็นพหูพจน์ คีย์นอกชื่อ ชื่อตารางเอกพจน์_id</p></td></tr></table></div><p><b>1. </b>Draw.io กลุ่ม UML: ลากรูป Class มา 3 รูป ดับเบิลคลิกหัวกล่องตั้งชื่อตาราง</p><p><b>2. </b>ดับเบิลคลิกแถวในกล่องพิมพ์ฟิลด์ทีละบรรทัด รูปแบบ + ชื่อฟิลด์ : ชนิดข้อมูล (เลือกแถวแล้วกด Ctrl + Enter เพื่อเพิ่มแถว)</p><p><b>3. </b>ลากเส้นจาก users ไป requests และจาก categories ไป requests ดับเบิลคลิกเส้นพิมพ์ 1 ฝั่งตารางหลัก และ 0..* ฝั่ง requests</p><p><img src="img/des_6.png" loading="lazy"></p><p><span style="color:#595959">ภาพ 0-6 Class Diagram ฐานข้อมูล repairdb</span></p><p class="tip" style="background:#DEEAF6"><b><span style="color:#2E5597">💡 รู้ไว้: </span></b>ภาพความสัมพันธ์จาก phpMyAdmin (เมนู Designer) ใช้ประกอบได้ แต่ Class Diagram ควรวาดเองใน Draw.io เพราะเกณฑ์ตรวจทั้งชื่อฟิลด์ ชนิดข้อมูล และเส้นความสัมพันธ์</p><h3 id="screen">0.4 หน้าจอต้นแบบ 5 หน้า (เกณฑ์ 4.3)</h3><p>วาดเป็นโครงหน้าจอ (Wireframe) ไม่ต้องสวยเหมือนจริง แต่ต้องมีส่วนประกอบครบ ใช้กลุ่ม Mockups หรือสี่เหลี่ยมธรรมดาก็ได้ ให้ทุกหน้ามีแถบเมนูด้านบนเหมือนกัน (ยกเว้นหน้า Login)</p><p><b>1. </b>สร้างหน้าใหม่ในไฟล์เดียวกัน: กด + ที่แถบล่าง (Page-2, Page-3 ...) แล้วดับเบิลคลิกตั้งชื่อหน้า เช่น Login, Dashboard</p><p><b>2. </b>วาดกรอบเบราว์เซอร์ 1 รูปสี่เหลี่ยมขนาดประมาณ 960 x 640 แล้ววางแถบเมนูด้านบน</p><p><b>3. </b>วางช่องกรอก ปุ่ม ตาราง ตามภาพตัวอย่าง ใช้ชื่อปุ่มเดียวกับระบบจริง</p><p><b>4. </b>หน้าแรกวาดเสร็จแล้ว คลิกขวาที่แท็บหน้า &gt; Duplicate เพื่อคัดลอกแถบเมนูไปหน้าอื่น ประหยัดเวลา</p><p>เริ่มจากวาดแม่แบบ (Template Layout) 1 หน้าก่อน: ส่วนหัวมีชื่อระบบ เมนู หน้าหลัก รายการแจ้งซ่อม IoT ชื่อผู้ใช้ และปุ่มออกจากระบบ ส่วนล่างเป็นพื้นที่เนื้อหาที่เปลี่ยนไปตามหน้า ตรงกับไฟล์ App.vue ในโค้ดจริง</p><p><img src="img/des_7.png" loading="lazy"></p><p><span style="color:#595959">แม่แบบ Template Layout ที่ทุกหน้าใช้ร่วมกัน และสิ่งที่แต่ละระดับผู้ใช้เห็น</span></p><p><img src="img/des_8.png" loading="lazy"></p><p><span style="color:#595959">ภาพ 0-7 หน้าจอเข้าสู่ระบบ (Login Screen)</span></p><p><img src="img/des_9.png" loading="lazy"></p><p><span style="color:#595959">ภาพ 0-8 หน้าจอหลักของระบบ (Dashboard/Overview)</span></p><p><img src="img/des_10.png" loading="lazy"></p><p><span style="color:#595959">ภาพ 0-9 หน้าจอผู้ดูแลระบบ</span></p><p><img src="img/des_11.png" loading="lazy"></p><p><span style="color:#595959">ภาพ 0-10 หน้าจอผู้ใช้ระดับ 1 (ฟอร์มแจ้งซ่อม)</span></p><p><img src="img/des_12.png" loading="lazy"></p><p><span style="color:#595959">ภาพ 0-11 หน้าจอผู้ใช้ระดับ 2 (ช่างซ่อม)</span></p><p class="tip" style="background:#E2F0D9"><b><span style="color:#38761D">✔ ตรวจสอบ: </span></b>มีไฟล์ .drawio และภาพ PNG ครบ 12 ภาพ (ผังงาน 5, Class Diagram 1, แม่แบบ 1, หน้าจอ 5) เก็บในโฟลเดอร์ project/docs/design แล้ว commit ขึ้น GitLab ด้วย</p><p class="tip" style="background:#DEEAF6"><b><span style="color:#2E5597">💡 รู้ไว้: </span></b>ไฟล์เฉลยโค้ดมีไฟล์ .drawio ของผังงาน 4 ผัง, Use Case, Class Diagram, แม่แบบ และหน้าจอ 5 หน้า ในโฟลเดอร์ docs/design ใช้ฝึกวาดตาม หรือเปิดใน Draw.io เพื่อดูว่าแต่ละรูปใช้กล่องแบบไหน วันแข่งต้องวาดเองทั้งหมดเพราะนำไฟล์เข้าห้องไม่ได้</p><h2 id="api">README.md ออกแบบ RESTful API (เกณฑ์ 4.4)</h2><p>ไฟล์จริงอยู่ที่ <code>project/README.md</code> ในโค้ดเฉลย คนที่ 1 เขียนไว้ในโปรเจกต์แล้ว push ขึ้น GitLab</p><div class="md"><h1>ระบบแจ้งซ่อม (Repair Request System)</h1>
+<p>ระบบแจ้งซ่อมอุปกรณ์ภายในวิทยาลัย ผู้แจ้งซ่อมแจ้งปัญหาพร้อมแนบรูป ช่างซ่อมอัปเดตสถานะงาน ผู้ดูแลระบบจัดการรายการทั้งหมด</p>
+<table>
+<thead>
+<tr>
+<th>ส่วน</th>
+<th>เทคโนโลยี</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontend</td>
+<td>Vue 3, Vue Router, Axios, Tailwind CSS, DaisyUI</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>Node.js, Express, JWT (jsonwebtoken), bcryptjs, multer</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>MySQL 8.4</td>
+</tr>
+<tr>
+<td>DevOps</td>
+<td>Docker, Docker Compose, GitLab CI/CD, Caddy</td>
+</tr>
+</tbody>
+</table>
+<h2>วิธีรัน (เครื่องพัฒนา)</h2>
+<pre class="cb"><code class="language-bash">docker compose up -d                 # เปิด MySQL + phpMyAdmin
+cd backend &amp;&amp; npm install &amp;&amp; node app.js
+cd frontend &amp;&amp; npm install &amp;&amp; npm run dev
+</code></pre>
+<p>เปิด http://localhost:5173 ผู้ใช้ทดสอบ รหัสผ่าน <code>1234</code> ทุกคน</p>
+<table>
+<thead>
+<tr>
+<th>username</th>
+<th>สิทธิ์ (role)</th>
+<th>ทำอะไรได้</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>admin</td>
+<td>admin ผู้ดูแลระบบ</td>
+<td>ทุกอย่าง รวมถึงลบรายการ</td>
+</tr>
+<tr>
+<td>user1, user2</td>
+<td>user ผู้แจ้งซ่อม</td>
+<td>แจ้งซ่อม แก้ไข ดูเฉพาะรายการของตนเอง</td>
+</tr>
+<tr>
+<td>tech1</td>
+<td>tech ช่างซ่อม</td>
+<td>ดูทุกรายการ เปลี่ยนสถานะ</td>
+</tr>
+</tbody>
+</table>
+<p>ทดสอบ: <code>cd backend &amp;&amp; npm test</code> (Unit Test)</p>
+<hr />
+<h2>API</h2>
+<p>Base URL: <code>http://localhost:3000/api</code> (Production: <code>https://api.mydomain.lab/api</code>)</p>
+<h3>รูปแบบ Response</h3>
+<p>ทุก API ตอบเป็น JSON รูปแบบเดียวกัน</p>
+<pre class="cb"><code class="language-json">{ &quot;status&quot;: &quot;success&quot;, &quot;message&quot;: &quot;ข้อความอธิบายผล&quot;, &quot;data&quot;: { } }
+</code></pre>
+<pre class="cb"><code class="language-json">{ &quot;status&quot;: &quot;error&quot;, &quot;message&quot;: &quot;ข้อความอธิบายข้อผิดพลาด&quot; }
+</code></pre>
+<h3>HTTP Status Code</h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>ความหมาย</th>
+<th>ตัวอย่าง message</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>สำเร็จ</td>
+<td>ดึงข้อมูลสำเร็จ</td>
+</tr>
+<tr>
+<td>201</td>
+<td>สร้างข้อมูลสำเร็จ</td>
+<td>บันทึกข้อมูลสำเร็จ</td>
+</tr>
+<tr>
+<td>400</td>
+<td>ข้อมูลไม่ครบหรือไม่ถูกต้อง</td>
+<td>หัวข้อต้องมีอย่างน้อย 3 ตัวอักษร</td>
+</tr>
+<tr>
+<td>401</td>
+<td>ยังไม่เข้าสู่ระบบ / token ไม่ถูกต้องหรือหมดอายุ / รหัสผ่านผิด</td>
+<td>กรุณาเข้าสู่ระบบ</td>
+</tr>
+<tr>
+<td>403</td>
+<td>เข้าสู่ระบบแล้วแต่ไม่มีสิทธิ์</td>
+<td>ไม่มีสิทธิ์ใช้งาน</td>
+</tr>
+<tr>
+<td>404</td>
+<td>ไม่พบข้อมูล หรือไม่พบ API</td>
+<td>ไม่พบข้อมูล</td>
+</tr>
+<tr>
+<td>500</td>
+<td>ข้อผิดพลาดที่เซิร์ฟเวอร์</td>
+<td>เกิดข้อผิดพลาดที่เซิร์ฟเวอร์</td>
+</tr>
+</tbody>
+</table>
+<h3>ความปลอดภัย</h3>
+<ul>
+<li>เข้าสู่ระบบด้วย <code>POST /api/auth/login</code> ได้ <strong>JWT token</strong> ที่ลงนาม (sign) ด้วย <code>JWT_SECRET</code> อายุ 8 ชั่วโมง</li>
+<li>API อื่นทุกตัวต้องส่ง header <code>Authorization: Bearer &lt;token&gt;</code> ถ้าไม่ส่งหรือ token ไม่ถูกต้อง ได้ <strong>401</strong></li>
+<li>ตรวจสิทธิ์ตาม role ด้วย middleware <code>allow(...)</code> ถ้าไม่มีสิทธิ์ได้ <strong>403</strong></li>
+<li>รหัสผ่านเก็บแบบเข้ารหัสด้วย bcrypt คำสั่ง SQL ใช้ <code>?</code> (parameterized query) ป้องกัน SQL Injection</li>
+<li>ไฟล์แนบจำกัดขนาด 2 MB</li>
+</ul>
+<h3>สรุป Endpoint</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>สิทธิ์</th>
+<th>ใช้ทำ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/api/auth/login</code></td>
+<td>ทุกคน</td>
+<td>เข้าสู่ระบบ</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/dashboard</code></td>
+<td>ทุก role</td>
+<td>สรุปจำนวนตามสถานะ + 5 รายการล่าสุด</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/categories</code></td>
+<td>ทุก role</td>
+<td>ประเภทงานซ่อม</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/requests</code></td>
+<td>ทุก role</td>
+<td>รายการแจ้งซ่อม ค้นหา กรอง แบ่งหน้า</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/requests/:id</code></td>
+<td>ทุก role</td>
+<td>ดู 1 รายการ</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/requests</code></td>
+<td>user, admin</td>
+<td>แจ้งซ่อมพร้อมแนบรูป</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/api/requests/:id</code></td>
+<td>user (ของตนเอง), admin</td>
+<td>แก้ไขรายการ / เปลี่ยนรูป</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td><code>/api/requests/:id/status</code></td>
+<td>tech, admin</td>
+<td>เปลี่ยนสถานะ</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/api/requests/:id</code></td>
+<td>admin</td>
+<td>ลบรายการ</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/sensors/latest</code></td>
+<td>ทุก role</td>
+<td>ค่าเซนเซอร์ล่าสุด (IoT)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/sensors</code></td>
+<td>ทุก role</td>
+<td>ค่าย้อนหลัง ค้นหา แบ่งหน้า (IoT)</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/sensors/hourly</code></td>
+<td>ทุก role</td>
+<td>ค่าเฉลี่ยรายชั่วโมง 24 ชม. (IoT)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/sensors/command</code></td>
+<td>tech, admin</td>
+<td>สั่งไฟ LED บนบอร์ด (IoT)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>POST /api/auth/login</h3>
+<p>เข้าสู่ระบบ</p>
+<p><strong>Body (JSON)</strong></p>
+<table>
+<thead>
+<tr>
+<th>ชื่อ</th>
+<th>ชนิด</th>
+<th>บังคับ</th>
+<th>คำอธิบาย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>username</td>
+<td>string</td>
+<td>✓</td>
+<td>ชื่อผู้ใช้</td>
+</tr>
+<tr>
+<td>password</td>
+<td>string</td>
+<td>✓</td>
+<td>รหัสผ่าน</td>
+</tr>
+</tbody>
+</table>
+<pre class="cb"><code class="language-json">{ &quot;username&quot;: &quot;user1&quot;, &quot;password&quot;: &quot;1234&quot; }
+</code></pre>
+<p><strong>200</strong></p>
+<pre class="cb"><code class="language-json">{
+  &quot;status&quot;: &quot;success&quot;,
+  &quot;message&quot;: &quot;เข้าสู่ระบบสำเร็จ&quot;,
+  &quot;data&quot;: {
+    &quot;token&quot;: &quot;eyJhbGciOiJIUzI1NiIs...&quot;,
+    &quot;user&quot;: { &quot;id&quot;: 2, &quot;full_name&quot;: &quot;สมชาย ใจดี&quot;, &quot;role&quot;: &quot;user&quot; }
+  }
+}
+</code></pre>
+<p><strong>400</strong> <code>กรุณากรอกชื่อผู้ใช้และรหัสผ่าน</code> · <strong>401</strong> <code>ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</code></p>
+<hr />
+<h3>GET /api/dashboard</h3>
+<p>สรุปจำนวนรายการตามสถานะ และ 5 รายการล่าสุด (user เห็นเฉพาะของตนเอง)</p>
+<p><strong>Header</strong> <code>Authorization: Bearer &lt;token&gt;</code></p>
+<p><strong>200</strong></p>
+<pre class="cb"><code class="language-json">{
+  &quot;status&quot;: &quot;success&quot;,
+  &quot;message&quot;: &quot;ดึงข้อมูลสำเร็จ&quot;,
+  &quot;data&quot;: {
+    &quot;summary&quot;: { &quot;total&quot;: 3, &quot;pending&quot;: 2, &quot;doing&quot;: 1, &quot;done&quot;: 0 },
+    &quot;latest&quot;: [
+      { &quot;id&quot;: 3, &quot;title&quot;: &quot;ปริ้นเตอร์กระดาษติด&quot;, &quot;status&quot;: &quot;doing&quot;, &quot;created_at&quot;: &quot;2026-11-24T05:10:00.000Z&quot;, &quot;category_name&quot;: &quot;คอมพิวเตอร์&quot; }
+    ]
+  }
+}
+</code></pre>
+<p><strong>401</strong> <code>กรุณาเข้าสู่ระบบ</code></p>
+<hr />
+<h3>GET /api/categories</h3>
+<p>ประเภทงานซ่อมทั้งหมด</p>
+<p><strong>200</strong></p>
+<pre class="cb"><code class="language-json">{ &quot;status&quot;: &quot;success&quot;, &quot;message&quot;: &quot;ดึงข้อมูลสำเร็จ&quot;, &quot;data&quot;: [ { &quot;id&quot;: 1, &quot;name&quot;: &quot;คอมพิวเตอร์&quot; } ] }
+</code></pre>
+<hr />
+<h3>GET /api/requests</h3>
+<p>รายการแจ้งซ่อม หน้าละ 5 รายการ (user เห็นเฉพาะของตนเอง)</p>
+<p><strong>Query</strong></p>
+<table>
+<thead>
+<tr>
+<th>ชื่อ</th>
+<th>ชนิด</th>
+<th>บังคับ</th>
+<th>คำอธิบาย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>search</td>
+<td>string</td>
+<td></td>
+<td>ค้นหาในหัวข้อ</td>
+</tr>
+<tr>
+<td>status</td>
+<td>string</td>
+<td></td>
+<td>pending / doing / done</td>
+</tr>
+<tr>
+<td>category_id</td>
+<td>number</td>
+<td></td>
+<td>รหัสประเภท</td>
+</tr>
+<tr>
+<td>page</td>
+<td>number</td>
+<td></td>
+<td>หน้าที่ต้องการ (เริ่มที่ 1)</td>
+</tr>
+</tbody>
+</table>
+<p>ตัวอย่าง: <code>GET /api/requests?search=คอม&amp;status=pending&amp;page=1</code></p>
+<p><strong>200</strong></p>
+<pre class="cb"><code class="language-json">{
+  &quot;status&quot;: &quot;success&quot;,
+  &quot;message&quot;: &quot;ดึงข้อมูลสำเร็จ&quot;,
+  &quot;data&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: 1, &quot;user_id&quot;: 2, &quot;category_id&quot;: 1, &quot;title&quot;: &quot;คอมพิวเตอร์เปิดไม่ติด&quot;,
+        &quot;detail&quot;: &quot;ห้อง 302&quot;, &quot;image&quot;: &quot;1764000000000.png&quot;, &quot;status&quot;: &quot;pending&quot;,
+        &quot;created_at&quot;: &quot;2026-11-24T05:00:00.000Z&quot;, &quot;category_name&quot;: &quot;คอมพิวเตอร์&quot;, &quot;full_name&quot;: &quot;สมชาย ใจดี&quot;
+      }
+    ],
+    &quot;page&quot;: 1,
+    &quot;totalPages&quot;: 1
+  }
+}
+</code></pre>
+<hr />
+<h3>GET /api/requests/:id</h3>
+<p>ดู 1 รายการ (ใช้ในหน้าแก้ไข)</p>
+<p><strong>Path</strong> <code>id</code> รหัสรายการ</p>
+<p><strong>200</strong> <code>data</code> เป็นข้อมูล 1 รายการ · <strong>404</strong> <code>ไม่พบข้อมูล</code></p>
+<hr />
+<h3>POST /api/requests</h3>
+<p>แจ้งซ่อมพร้อมแนบรูป · สิทธิ์ user, admin</p>
+<p><strong>Body (multipart/form-data)</strong></p>
+<table>
+<thead>
+<tr>
+<th>ชื่อ</th>
+<th>ชนิด</th>
+<th>บังคับ</th>
+<th>คำอธิบาย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>title</td>
+<td>string</td>
+<td>✓</td>
+<td>อย่างน้อย 3 ตัวอักษร</td>
+</tr>
+<tr>
+<td>category_id</td>
+<td>number</td>
+<td>✓</td>
+<td>รหัสประเภท</td>
+</tr>
+<tr>
+<td>detail</td>
+<td>string</td>
+<td></td>
+<td>รายละเอียด</td>
+</tr>
+<tr>
+<td>image</td>
+<td>file</td>
+<td></td>
+<td>รูปภาพ ไม่เกิน 2 MB</td>
+</tr>
+</tbody>
+</table>
+<p><strong>201</strong> <code>บันทึกข้อมูลสำเร็จ</code> · <strong>400</strong> <code>หัวข้อต้องมีอย่างน้อย 3 ตัวอักษร</code> / <code>กรุณาเลือกประเภท</code> / <code>ไฟล์ต้องมีขนาดไม่เกิน 2MB</code> · <strong>403</strong> <code>ไม่มีสิทธิ์ใช้งาน</code> (tech)</p>
+<hr />
+<h3>PUT /api/requests/:id</h3>
+<p>แก้ไขรายการ ถ้าแนบรูปใหม่จะใช้รูปใหม่แทน · สิทธิ์ user (เฉพาะของตนเอง), admin</p>
+<p><strong>Path</strong> <code>id</code> · <strong>Body (multipart/form-data)</strong> เหมือน POST</p>
+<p><strong>200</strong> <code>แก้ไขข้อมูลสำเร็จ</code> · <strong>400</strong> ข้อมูลไม่ถูกต้อง · <strong>403</strong> ไม่มีสิทธิ์ · <strong>404</strong> <code>ไม่พบข้อมูล</code> (ไม่มีรายการ หรือเป็นของคนอื่น)</p>
+<hr />
+<h3>PATCH /api/requests/:id/status</h3>
+<p>เปลี่ยนสถานะ · สิทธิ์ tech, admin</p>
+<p><strong>Path</strong> <code>id</code> · <strong>Body (JSON)</strong></p>
+<pre class="cb"><code class="language-json">{ &quot;status&quot;: &quot;doing&quot; }
+</code></pre>
+<p><strong>200</strong> <code>เปลี่ยนสถานะสำเร็จ</code> · <strong>400</strong> <code>สถานะไม่ถูกต้อง</code> · <strong>403</strong> ไม่มีสิทธิ์ · <strong>404</strong> <code>ไม่พบข้อมูล</code></p>
+<hr />
+<h3>DELETE /api/requests/:id</h3>
+<p>ลบรายการ · สิทธิ์ admin</p>
+<p><strong>Path</strong> <code>id</code></p>
+<p><strong>200</strong> <code>ลบข้อมูลสำเร็จ</code> · <strong>403</strong> ไม่มีสิทธิ์ · <strong>404</strong> <code>ไม่พบข้อมูล</code></p>
+<hr />
+<h2>API ส่วน IoT (ข้อมูลจาก ESP32 + BMP280)</h2>
+<p>ข้อมูลมาจากตาราง <code>sensor_logs</code> ที่ Node-RED บันทึกจาก MQTT topic <code>vec/group1/sensor</code> ทุก API ต้องส่ง <code>Authorization: Bearer &lt;token&gt;</code></p>
+<h3>GET /api/sensors/latest</h3>
+<p>ค่าล่าสุด 1 แถว · ทุก role</p>
+<p><strong>200</strong></p>
+<pre class="cb"><code class="language-json">{ &quot;status&quot;: &quot;success&quot;, &quot;message&quot;: &quot;ดึงข้อมูลสำเร็จ&quot;,
+  &quot;data&quot;: { &quot;id&quot;: 120, &quot;device_id&quot;: &quot;esp32-01&quot;, &quot;temperature&quot;: 28.50, &quot;pressure&quot;: 1008.20, &quot;altitude&quot;: 45.30, &quot;created_at&quot;: &quot;2026-12-14T10:15:00.000Z&quot; } }
+</code></pre>
+<h3>GET /api/sensors</h3>
+<p>ค่าย้อนหลัง · ทุก role</p>
+<p><strong>Query</strong> <code>limit</code> (ค่าเริ่ม 50 สูงสุด 500), <code>page</code> (ค่าเริ่ม 1), <code>search</code> (ค้นหาชื่อบอร์ด)</p>
+<p><strong>200</strong> <code>data: { rows: [...], total: 120 }</code></p>
+<h3>GET /api/sensors/hourly</h3>
+<p>ค่าเฉลี่ยรายชั่วโมงย้อนหลัง 24 ชั่วโมง ใช้วาดกราฟแท่ง · ทุก role</p>
+<p><strong>200</strong> <code>data: [ { "hour": "09:00", "temperature": 27.9, "pressure": 1008.1 }, ... ]</code></p>
+<h3>POST /api/sensors/command</h3>
+<p>สั่งเปิด/ปิดไฟ LED บนบอร์ด (Backend ส่งต่อให้ Node-RED แล้ว Node-RED ส่ง MQTT topic <code>vec/group1/led</code>) · สิทธิ์ tech, admin</p>
+<p><strong>Body</strong></p>
+<pre class="cb"><code class="language-json">{ &quot;cmd&quot;: &quot;on&quot; }
+</code></pre>
+<p><strong>200</strong> <code>ส่งคำสั่ง on ไปที่บอร์ดแล้ว</code> · <strong>400</strong> cmd ไม่ใช่ on / off · <strong>401</strong> ไม่ได้ login · <strong>403</strong> ไม่มีสิทธิ์ (user) · <strong>502</strong> <code>ติดต่อ Node-RED ไม่ได้</code></p>
+<hr />
+<h2>การทดสอบ</h2>
+<table>
+<thead>
+<tr>
+<th>ชนิด</th>
+<th>ทำที่</th>
+<th>คำสั่ง</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit Test</td>
+<td><code>backend/test/validate.test.js</code> ทดสอบฟังก์ชันตรวจข้อมูล 5 กรณี (รวมตรวจคำสั่ง LED)</td>
+<td><code>npm test</code></td>
+</tr>
+<tr>
+<td>Integration Test</td>
+<td>Pipeline stage test: เปิด backend จาก image แล้วเรียก API ต้องได้ 401</td>
+<td>อัตโนมัติเมื่อ push</td>
+</tr>
+<tr>
+<td>E2E</td>
+<td>ทดสอบตามลำดับที่ผู้ใช้ทำจริง 2 กรณีข้างล่าง</td>
+<td>ทดสอบผ่านเบราว์เซอร์</td>
+</tr>
+</tbody>
+</table>
+<h3>E2E Test (ทดสอบตั้งแต่ต้นจนจบ)</h3>
+<p><strong>E2E-001: ผู้ใช้เข้าสู่ระบบสำเร็จ</strong></p>
+<table>
+<thead>
+<tr>
+<th>ขั้นตอน</th>
+<th>สิ่งที่ทำ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>เปิด https://app.mydomain.lab หน้า Login</td>
+</tr>
+<tr>
+<td>2</td>
+<td>กรอก username <code>user1</code> และ password <code>1234</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>กดปุ่ม เข้าสู่ระบบ</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ระบบพาไปหน้า Dashboard</td>
+</tr>
+</tbody>
+</table>
+<p>ผลที่คาดหวัง: ผู้ใช้เข้าสู่ระบบได้ และเห็นหน้า Dashboard
+ผลการทดสอบ: ☐ ผ่าน ☐ ไม่ผ่าน</p>
+<p><strong>E2E-002: ผู้ใช้ส่งข้อมูลสำเร็จ</strong></p>
+<table>
+<thead>
+<tr>
+<th>ขั้นตอน</th>
+<th>สิ่งที่ทำ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Login ด้วย <code>user1</code> / <code>1234</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>กดเมนู รายการแจ้งซ่อม แล้วกดปุ่ม + แจ้งซ่อม (เปิดหน้าเพิ่มข้อมูล)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>กรอก หัวข้อ, รายละเอียด, เลือกประเภท และแนบรูป 1 รูป</td>
+</tr>
+<tr>
+<td>4</td>
+<td>กดปุ่ม บันทึก</td>
+</tr>
+<tr>
+<td>5</td>
+<td>ระบบแสดงข้อความ "บันทึกข้อมูลสำเร็จ" แล้วพาไปหน้ารายการ</td>
+</tr>
+</tbody>
+</table>
+<p>ผลที่คาดหวัง: ข้อมูลถูกบันทึก แสดงข้อความ "บันทึกข้อมูลสำเร็จ" และเห็นรายการใหม่บนสุดในหน้ารายการ
+ผลการทดสอบ: ☐ ผ่าน ☐ ไม่ผ่าน</p></div></div></div><script>
+(function(){
+ document.querySelectorAll('pre, .cmd').forEach(function(el){
+  if(el.closest('.cpwrap')||el.parentElement.closest('pre'))return;
+  var w=document.createElement('div');w.className='cpwrap';el.parentNode.insertBefore(w,el);w.appendChild(el);
+  var b=document.createElement('button');b.className='cpbtn';b.textContent='คัดลอก';w.appendChild(b);
+  b.addEventListener('click',function(){
+   var t=el.innerText.replace(/\u00a0/g,' ');
+   function done(){b.textContent='คัดลอกแล้ว ✓';b.classList.add('ok');setTimeout(function(){b.textContent='คัดลอก';b.classList.remove('ok')},1500)}
+   function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){b.textContent='เลือกแล้วกด Ctrl+C'}document.body.removeChild(ta)}
+   try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}
+  });
+ });
+})();
+</script></body></html>
